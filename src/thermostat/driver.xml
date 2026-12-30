@@ -1,0 +1,537 @@
+<devicedata>
+	<copyright>Copyright 2026 THEORY. Unofficial Carrier Infinity cloud protocol.</copyright>
+	<manufacturer>THEORY</manufacturer>
+	<creator>Steven Stogrin</creator>
+	<name>Carrier Thermostat</name>
+	<model>Carrier Infinity Zone</model>
+	<created>11/29/2026 03:30</created>
+	<modified>12/30/2026 12:00</modified>
+	<version>2026123001</version>
+	<control>lua_gen</control>
+	<controlmethod>IP</controlmethod>
+	<driver>DriverWorks</driver>
+	<minimum_os_version>3.3.0</minimum_os_version>
+	<small image_source="c4z">icons/device_sm.png</small>
+	<large image_source="c4z">icons/device_lg.png</large>
+	<proxies>
+		<proxy proxybindingid="5001" primary="True" name="Carrier Thermostat">thermostatV2</proxy>
+	</proxies>
+	<capabilities>
+		<has_temperature>True</has_temperature>
+		<can_heat>True</can_heat>
+		<can_cool>True</can_cool>
+		<can_auto>True</can_auto>
+		<can_do_auto>True</can_do_auto>
+		<has_single_setpoint>False</has_single_setpoint>
+		<can_change_scale>True</can_change_scale>
+		<has_connection_status>True</has_connection_status>
+		<has_humidity>True</has_humidity>
+		<has_extras>True</has_extras>
+		<has_vacation_mode>False</has_vacation_mode>
+		<has_remote_sensor>False</has_remote_sensor>
+		<has_outdoor_temperature>True</has_outdoor_temperature>
+		<can_preset>False</can_preset>
+		<can_preset_schedule>False</can_preset_schedule>
+		<can_inc_dec_setpoints>False</can_inc_dec_setpoints>
+		<can_calibrate>False</can_calibrate>
+		<current_temperature_min_c>-40</current_temperature_min_c>
+		<current_temperature_max_c>60</current_temperature_max_c>
+		<current_temperature_min_f>-40</current_temperature_min_f>
+		<current_temperature_max_f>140</current_temperature_max_f>
+		<current_temperature_resolution_c>0.5</current_temperature_resolution_c>
+		<current_temperature_resolution_f>1</current_temperature_resolution_f>
+		<setpoint_resolution_c>0.5</setpoint_resolution_c>
+		<setpoint_resolution_f>1</setpoint_resolution_f>
+		<setpoint_single_resolution_c>0.5</setpoint_single_resolution_c>
+		<setpoint_single_resolution_f>1</setpoint_single_resolution_f>
+		<setpoint_single_min_c>4.5</setpoint_single_min_c>
+		<setpoint_single_max_c>37</setpoint_single_max_c>
+		<setpoint_single_min_f>40</setpoint_single_min_f>
+		<setpoint_single_max_f>99</setpoint_single_max_f>
+		<setpoint_heat_min_c>4.5</setpoint_heat_min_c>
+		<setpoint_heat_max_c>32</setpoint_heat_max_c>
+		<setpoint_heat_min_f>40</setpoint_heat_min_f>
+		<setpoint_heat_max_f>90</setpoint_heat_max_f>
+		<setpoint_heat_resolution_c>0.5</setpoint_heat_resolution_c>
+		<setpoint_heat_resolution_f>1</setpoint_heat_resolution_f>
+		<setpoint_cool_min_c>10</setpoint_cool_min_c>
+		<setpoint_cool_max_c>37</setpoint_cool_max_c>
+		<setpoint_cool_min_f>50</setpoint_cool_min_f>
+		<setpoint_cool_max_f>99</setpoint_cool_max_f>
+		<setpoint_cool_resolution_c>0.5</setpoint_cool_resolution_c>
+		<setpoint_cool_resolution_f>1</setpoint_cool_resolution_f>
+		<hvac_modes>Off,Heat,Cool,Auto,Fan Only</hvac_modes>
+		<hvac_states>Off,Idle,Heat,Cool,Fan</hvac_states>
+		<fan_modes>Auto,Low,Medium,High</fan_modes>
+		<fan_states>Off,On</fan_states>
+		<hold_modes>Off,Next Schedule Change,1 Hour,2 Hours,4 Hours,8 Hours,Hold Until,Permanent</hold_modes>
+	</capabilities>
+	<events>
+		<event>
+			<id>1</id>
+			<name>Zone Online</name>
+			<description>NAME: The Carrier system is connected to the cloud</description>
+		</event>
+		<event>
+			<id>2</id>
+			<name>Zone Offline</name>
+			<description>NAME: The Carrier system is not connected to the cloud</description>
+		</event>
+		<event>
+			<id>3</id>
+			<name>Heating Started</name>
+			<description>NAME: The zone started heating</description>
+		</event>
+		<event>
+			<id>4</id>
+			<name>Cooling Started</name>
+			<description>NAME: The zone started cooling</description>
+		</event>
+		<event>
+			<id>5</id>
+			<name>Heating or Cooling Stopped</name>
+			<description>NAME: The zone stopped heating or cooling</description>
+		</event>
+		<event>
+			<id>6</id>
+			<name>Mode Changed</name>
+			<description>NAME: The system mode changed (Off, Heat, Cool, Auto, Fan Only)</description>
+		</event>
+		<event>
+			<id>7</id>
+			<name>Activity Changed</name>
+			<description>NAME: The comfort activity changed (Home, Away, Sleep, Wake, Manual, Vacation)</description>
+		</event>
+		<event>
+			<id>8</id>
+			<name>Hold Started</name>
+			<description>NAME: The zone went on hold</description>
+		</event>
+		<event>
+			<id>9</id>
+			<name>Hold Ended</name>
+			<description>NAME: The zone went back to its schedule</description>
+		</event>
+		<event>
+			<id>10</id>
+			<name>Filter Needs Changing</name>
+			<description>NAME: Filter use reached the Filter Alert % level</description>
+		</event>
+		<event>
+			<id>11</id>
+			<name>Vacation Started</name>
+			<description>NAME: The system started vacation mode</description>
+		</event>
+		<event>
+			<id>12</id>
+			<name>Vacation Ended</name>
+			<description>NAME: The system ended vacation mode</description>
+		</event>
+		<event>
+			<id>13</id>
+			<name>Command Failed</name>
+			<description>NAME: The Carrier cloud did not accept a change</description>
+		</event>
+	</events>
+	<connections>
+		<connection proxybindingid="5001">
+			<id>5001</id>
+			<facing>6</facing>
+			<connectionname>Thermostat</connectionname>
+			<type>2</type>
+			<consumer>False</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>False</linelevel>
+			<hidden>True</hidden>
+			<classes>
+				<class>
+					<classname>THERMOSTAT</classname>
+				</class>
+			</classes>
+		</connection>
+		<connection>
+			<id>7000</id>
+			<facing>6</facing>
+			<connectionname>Selection</connectionname>
+			<type>7</type>
+			<consumer>False</consumer>
+			<audiosource>False</audiosource>
+			<videosource>False</videosource>
+			<linelevel>False</linelevel>
+			<hidden>True</hidden>
+			<classes>
+				<class>
+					<autobind>True</autobind>
+					<classname>TEMPERATURE</classname>
+				</class>
+				<class>
+					<autobind>True</autobind>
+					<classname>TEMPERATURE_CONTROL</classname>
+				</class>
+			</classes>
+		</connection>
+	</connections>
+	<composer_categories>
+		<category>Comfort</category>
+	</composer_categories>
+	<config>
+		<script file="driver.lua"/>
+		<documentation file="www/documentation.html"/>
+		<actions>
+			<action>
+				<name>Refresh</name>
+				<command>Refresh</command>
+			</action>
+			<action>
+				<name>Resume Schedule</name>
+				<command>Resume</command>
+			</action>
+			<action>
+				<name>Check for Updates</name>
+				<command>UpdCheck</command>
+			</action>
+			<action>
+				<name>Install Selected Version</name>
+				<command>UpdInstallSelected</command>
+			</action>
+			<action>
+				<name>Update to Latest Stable</name>
+				<command>UpdInstallStable</command>
+			</action>
+		</actions>
+		<commands>
+			<command>
+				<name>Set HVAC Mode</name>
+				<description>Set NAME system mode to PARAM1</description>
+				<params>
+					<param>
+						<name>Mode</name>
+						<type>LIST</type>
+						<items>
+							<item>Off</item>
+							<item>Heat</item>
+							<item>Cool</item>
+							<item>Auto</item>
+							<item>Fan Only</item>
+						</items>
+					</param>
+				</params>
+			</command>
+			<command>
+				<name>Set Heat Setpoint</name>
+				<description>Set NAME heat setpoint to PARAM1 F (Manual hold)</description>
+				<params>
+					<param>
+						<name>Temperature F</name>
+						<type>RANGED_INTEGER</type>
+						<minimum>40</minimum>
+						<maximum>90</maximum>
+					</param>
+				</params>
+			</command>
+			<command>
+				<name>Set Cool Setpoint</name>
+				<description>Set NAME cool setpoint to PARAM1 F (Manual hold)</description>
+				<params>
+					<param>
+						<name>Temperature F</name>
+						<type>RANGED_INTEGER</type>
+						<minimum>50</minimum>
+						<maximum>99</maximum>
+					</param>
+				</params>
+			</command>
+			<command>
+				<name>Set Fan Mode</name>
+				<description>Set NAME fan to PARAM1 (Manual hold)</description>
+				<params>
+					<param>
+						<name>Fan</name>
+						<type>LIST</type>
+						<items>
+							<item>Auto</item>
+							<item>Low</item>
+							<item>Medium</item>
+							<item>High</item>
+						</items>
+					</param>
+				</params>
+			</command>
+			<command>
+				<name>Set Activity</name>
+				<description>Set NAME to PARAM1, hold until PARAM2</description>
+				<params>
+					<param>
+						<name>Activity</name>
+						<type>LIST</type>
+						<items>
+							<item>Home</item>
+							<item>Away</item>
+							<item>Sleep</item>
+							<item>Wake</item>
+							<item>Manual</item>
+						</items>
+					</param>
+					<param>
+						<name>Hold</name>
+						<type>LIST</type>
+						<items>
+							<item>Next Schedule Change</item>
+							<item>Permanent</item>
+						</items>
+					</param>
+				</params>
+			</command>
+			<command>
+				<name>Set Hold</name>
+				<description>Hold NAME PARAM1</description>
+				<params>
+					<param>
+						<name>Hold</name>
+						<type>LIST</type>
+						<items>
+							<item>Next Schedule Change</item>
+							<item>1 Hour</item>
+							<item>2 Hours</item>
+							<item>4 Hours</item>
+							<item>8 Hours</item>
+							<item>Permanent</item>
+							<item>Off</item>
+						</items>
+					</param>
+				</params>
+			</command>
+			<command>
+				<name>Resume Schedule</name>
+				<description>Cancel the hold and resume NAME schedule</description>
+			</command>
+			<command>
+				<name>Refresh Status</name>
+				<description>Refresh NAME now</description>
+			</command>
+		</commands>
+		<properties>
+			<property>
+				<name>Header Zone</name>
+				<type>LABEL</type>
+				<default>Zone</default>
+			</property>
+			<property>
+				<name>Zone Selection</name>
+				<type>DYNAMIC_LIST</type>
+				<readonly>false</readonly>
+			</property>
+			<property>
+				<name>Bridge</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Status</name>
+				<type>STRING</type>
+				<default>Looking for the Carrier Cloud Agent...</default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Zone</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Header Settings</name>
+				<type>LABEL</type>
+				<default>Settings</default>
+			</property>
+			<property>
+				<name>Temperature Scale</name>
+				<type>LIST</type>
+				<items>
+					<item>Carrier Setting</item>
+					<item>Fahrenheit</item>
+					<item>Celsius</item>
+				</items>
+				<default>Carrier Setting</default>
+			</property>
+			<property>
+				<name>Available Modes</name>
+				<type>LIST</type>
+				<items>
+					<item>Auto Detect</item>
+					<item>Heat and Cool</item>
+					<item>Heat Only</item>
+					<item>Cool Only</item>
+				</items>
+				<default>Auto Detect</default>
+			</property>
+			<property>
+				<name>Changes Hold Until</name>
+				<type>LIST</type>
+				<items>
+					<item>Next Schedule Change</item>
+					<item>Permanent</item>
+				</items>
+				<default>Next Schedule Change</default>
+			</property>
+			<property>
+				<name>Filter Alert %</name>
+				<type>RANGED_INTEGER</type>
+				<default>90</default>
+				<minimum>0</minimum>
+				<maximum>100</maximum>
+			</property>
+			<property>
+				<name>Header State</name>
+				<type>LABEL</type>
+				<default>Current State</default>
+			</property>
+			<property>
+				<name>Current State</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Temperature</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Humidity</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Outdoor Temperature</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Heat Setpoint</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Cool Setpoint</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Activity</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Hold</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Next Schedule Change</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Filter Used</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Live Updates</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Header Diagnostics</name>
+				<type>LABEL</type>
+				<default>Diagnostics</default>
+			</property>
+			<property>
+				<name>Last Commands Received</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Last Hold Params</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Last Error</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Debug Mode</name>
+				<type>LIST</type>
+				<items>
+					<item>Off</item>
+					<item>On</item>
+				</items>
+				<default>Off</default>
+			</property>
+			<property>
+				<name>Header Updates</name>
+				<type>LABEL</type>
+				<default>Updates</default>
+			</property>
+			<property>
+				<name>Current Version</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Server Version</name>
+				<type>STRING</type>
+				<default>Not checked yet</default>
+				<readonly>true</readonly>
+			</property>
+			<property>
+				<name>Available Versions</name>
+				<type>LIST</type>
+				<items>
+					<item>(none)</item>
+				</items>
+				<default>(none)</default>
+			</property>
+			<property>
+				<name>Automatic Updates</name>
+				<type>LIST</type>
+				<items>
+					<item>Off</item>
+					<item>On</item>
+				</items>
+				<default>Off</default>
+			</property>
+			<property>
+				<name>Stable Days</name>
+				<type>RANGED_INTEGER</type>
+				<minimum>0</minimum>
+				<maximum>90</maximum>
+				<default>7</default>
+			</property>
+			<property>
+				<name>Update Status</name>
+				<type>STRING</type>
+				<default></default>
+				<readonly>true</readonly>
+			</property>
+		</properties>
+	</config>
+</devicedata>

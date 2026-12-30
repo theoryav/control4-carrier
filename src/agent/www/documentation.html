@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Carrier Cloud Agent</title>
+<style>body{font-family:Arial,sans-serif;font-size:13px;max-width:820px;margin:16px}h1{font-size:20px}h2{font-size:15px;margin-top:20px;border-bottom:1px solid #ccc}td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}table{border-collapse:collapse}code{background:#f2f2f2;padding:0 3px}</style>
+</head><body>
+<h1>Carrier Cloud Agent</h1>
+<p>THEORY &middot; Steven Stogrin &middot; version 2026.12.30.1</p>
+<p>Signs in to a Carrier Infinity or Bryant Evolution account and connects Control4 to the systems and zones on it. Add one <b>Carrier Thermostat</b> driver per zone; they find this agent automatically.</p>
+<p><b>Unofficial API.</b> Carrier does not publish an API for homeowners. This driver uses the same private cloud API as the Carrier Home / Bryant Home app. Carrier can change it at any time.</p>
+<p><b>Requirements:</b> a Wi-Fi Infinity / Evolution wall control (Infinity Touch, Infinity System Control, Evolution Connex) that works in the Carrier Home or Bryant Home app with this account.</p>
+
+<h2>Setup</h2>
+<ol>
+<li>Add the Carrier Cloud Agent (Agents) and one Carrier Thermostat driver per zone.</li>
+<li>Enter the app <b>Email</b> and <b>Password</b>. The agent signs in by itself, or run the <b>Sign In</b> action.</li>
+<li>Check <b>Account Status</b>, <b>Systems Found</b> and <b>Live Updates</b>.</li>
+<li>On each thermostat driver, choose the zone in <b>Zone Selection</b> (picked automatically when the account has only one zone).</li>
+</ol>
+
+<h2>Properties</h2>
+<table>
+<tr><th colspan="2">Account</th></tr>
+<tr><td>Email / Password</td><td>Carrier Home / Bryant Home app sign-in. After the first sign-in the agent keeps Carrier's refresh token, so it signs in by itself after a reboot, even if the cloud is unreachable for a while. Changing either one drops the old sign-in and signs in again by itself.</td></tr>
+<tr><td>Account Status</td><td>Sign-in result.</td></tr>
+<tr><th colspan="2">Systems</th></tr>
+<tr><td>Systems Found</td><td>Systems on the account and how many enabled zones each has.</td></tr>
+<tr><td>Live Updates</td><td>State of the live-update WebSocket.</td></tr>
+<tr><td>Linked Zones</td><td>Thermostat drivers using this agent.</td></tr>
+<tr><th colspan="2">Diagnostics</th></tr>
+<tr><td>Debug Mode</td><td>Prints the cloud traffic to the Lua output window; turns Off after 10 minutes.</td></tr>
+<tr><td>Last Message</td><td>Time and type of the last live message or full refresh.</td></tr>
+<tr><td>Last Error</td><td></td></tr>
+</table>
+
+<h2>Actions</h2>
+<p>Sign In, Refresh Systems, Reconnect Live Updates, Sign Out, Check for Updates, Install Selected Version, Update to Latest Stable.</p>
+<h2>Updates and Driver Hub</h2>
+<ul>
+<li><b>Current Version</b> is the installed version; <b>Server Version</b> is the newest stable release on github.com/theoryav/control4-carrier. The driver checks 20-80 s after starting and every 6 hours, or when you run <b>Check for Updates</b>.</li>
+<li><b>Available Versions</b> lists every newer release with its status (beta, release candidate, stable). Pick one and run <b>Install Selected Version</b>, or run <b>Update to Latest Stable</b>.</li>
+<li><b>Automatic Updates</b> (Off by default) installs stable releases once they have been stable for <b>Stable Days</b>, and critical releases straight away, between 2 and 5 AM. <b>Update Status</b> shows the result.</li>
+<li>When the THEORY Driver Hub agent is in the project, this driver sends it its log lines, errors and reports, so they can be read without copying from Composer.</li>
+</ul>
+
+
+<h2>Programming</h2>
+<p>Event: <b>Sign-In Failed</b>. Variable: <b>SIGNED_IN</b>.</p>
+
+<h2>How it works</h2>
+<ul>
+<li>Sign-in: GraphQL mutation <code>assistedLogin</code> (email + password) at <code>dataservice.infinity.iot.carrier.com/graphql-no-auth</code>, then <code>fetchAccessToken</code> with the refresh token when the access token runs out.</li>
+<li>Systems, zones, schedules and comfort activities: query <code>getInfinitySystems</code> at <code>/graphql</code>. Re-read every 15 minutes while live updates run, every 5 minutes when they don't, and a few seconds after each change.</li>
+<li>Live updates: WebSocket <code>wss://realtime.infinity.iot.carrier.com/?Token=&hellip;</code> with JSON <code>InfinityStatus</code> / <code>InfinityConfig</code> messages, merged into the last full read. Keep-alive every 55 s, and a <code>reconcile</code> request after each change.</li>
+<li>Changes: <code>updateInfinityConfig</code> (system mode), <code>updateInfinityZoneActivity</code> (Manual setpoints and fan), <code>updateInfinityZoneConfig</code> (hold, hold activity, hold end time).</li>
+<li>Network errors keep the saved token and retry after 15 s, doubling up to 5 minutes. A 2-minute watchdog signs in again, reloads and reconnects if needed, unless the password was refused or you signed out.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><b>Email or password was not accepted</b>: check them in the Carrier Home / Bryant Home app, then re-enter the password.</li>
+<li><b>No zones</b>: the wall control must be registered to this account and online in the app.</li>
+<li>Turn on Debug Mode and send the Lua output when something doesn't match the app.</li>
+</ul>
+
+<h2>Version history</h2>
+<p>2026.12.30.1: GitHub updates and Driver Hub reports (Status Report, Refresh Systems). Versions are now dates (year.month.day.build).</p>
+<p>1.0.1 (2026-11-29): changing the Email or Password now signs in fresh by itself (old sign-in and saved token dropped first, replies for the old account ignored); Email-only changes no longer need Sign In.</p>
+<p>1.0.0 (2026-11-29): first version.</p>
+</body></html>

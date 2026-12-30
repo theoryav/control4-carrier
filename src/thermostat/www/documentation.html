@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Carrier Thermostat</title>
+<style>body{font-family:Arial,sans-serif;font-size:13px;max-width:820px;margin:16px}h1{font-size:20px}h2{font-size:15px;margin-top:20px;border-bottom:1px solid #ccc}td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}table{border-collapse:collapse}code{background:#f2f2f2;padding:0 3px}</style>
+</head><body>
+<h1>Carrier Thermostat</h1>
+<p>THEORY &middot; Steven Stogrin &middot; version 2026.12.30.1</p>
+<p>One zone of a Carrier Infinity or Bryant Evolution system on the Control4 thermostat. Needs the <b>Carrier Cloud Agent</b>, which this driver finds automatically.</p>
+
+<h2>Setup</h2>
+<ol>
+<li>Add the Carrier Cloud Agent and sign in.</li>
+<li>Add one Carrier Thermostat per zone and choose the zone in <b>Zone Selection</b>.</li>
+</ol>
+
+<h2>How it behaves</h2>
+<ul>
+<li><b>Modes</b>: Off, Heat, Cool, Auto, Fan Only. The mode is <b>system-wide</b> on Carrier systems, so changing it on one zone changes every zone. Cool and Auto are hidden when the system has no outdoor unit (see Available Modes).</li>
+<li><b>Setpoints</b>: heat 40-90 F, cool 50-99 F, 1 F or 0.5 C steps. In Auto both are shown; the driver keeps the system's heat/cool deadband by moving the other setpoint.</li>
+<li><b>Setpoint and fan changes</b> work like the wall control: they go into the <b>Manual</b> comfort activity and the zone holds Manual until the next schedule change (or permanently, see Changes Hold Until). If the zone is already on hold, the hold's end time is kept.</li>
+<li><b>Fan</b>: Auto, Low, Medium, High (Carrier's fan "off" is Auto).</li>
+<li><b>Holds</b>: Off (follow the schedule), Next Schedule Change, 1 / 2 / 4 / 8 Hours, Hold Until (a time within 24 hours), Permanent. A hold keeps the current comfort activity. Carrier holds end at a clock time, rounded up here to the next quarter hour.</li>
+<li><b>Extras</b>: comfort activity list (Home, Away, Sleep, Wake, Manual, with their setpoints) and a Resume Schedule button showing the current hold.</li>
+<li>States: Off, Idle, Heat, Cool, Fan. Humidity and outdoor temperature are shown when Carrier reports them.</li>
+</ul>
+
+<h2>Properties</h2>
+<table>
+<tr><th colspan="2">Zone</th></tr>
+<tr><td>Zone Selection</td><td>Zones of the account's systems.</td></tr>
+<tr><td>Bridge / Status / Zone</td><td>Agent link, connection state, system and zone name.</td></tr>
+<tr><th colspan="2">Settings</th></tr>
+<tr><td>Temperature Scale</td><td>Carrier Setting (default), Fahrenheit or Celsius for Control4.</td></tr>
+<tr><td>Available Modes</td><td>Auto Detect (default: Cool/Auto only with an outdoor unit), Heat and Cool, Heat Only, Cool Only.</td></tr>
+<tr><td>Changes Hold Until</td><td>Next Schedule Change (default) or Permanent, for setpoint, fan and activity changes made while the zone follows its schedule.</td></tr>
+<tr><td>Filter Alert %</td><td>Fire Filter Needs Changing when the filter use reaches this level (0 = off).</td></tr>
+<tr><th colspan="2">Current State</th></tr>
+<tr><td colspan="2">Current State, Temperature, Humidity, Outdoor Temperature, Heat Setpoint, Cool Setpoint, Activity, Hold, Next Schedule Change, Filter Used, Live Updates.</td></tr>
+<tr><th colspan="2">Diagnostics</th></tr>
+<tr><td>Last Commands Received</td><td>The last 10 commands from Control4, with their parameters.</td></tr>
+<tr><td>Last Hold Params</td><td>Parameters of the last Hold Until request (to check the time format).</td></tr>
+<tr><td>Last Error / Debug Mode</td><td>Debug Mode is Off by default and turns Off after 10 minutes.</td></tr>
+</table>
+
+<h2>Programming</h2>
+<p><b>Commands</b>: Set HVAC Mode, Set Heat Setpoint, Set Cool Setpoint, Set Fan Mode, Set Activity (with hold until next change or permanent), Set Hold, Resume Schedule, Refresh Status.</p>
+<p><b>Events</b>: Zone Online, Zone Offline, Heating Started, Cooling Started, Heating or Cooling Stopped, Mode Changed, Activity Changed, Hold Started, Hold Ended, Filter Needs Changing, Vacation Started, Vacation Ended, Command Failed.</p>
+<p><b>Variables</b>: ZONE_TEMP, ZONE_HUMIDITY, OUTDOOR_TEMP, HEAT_SETPOINT, COOL_SETPOINT, HVAC_MODE, HVAC_STATE, FAN_MODE, ACTIVITY, HOLD, HOLD_UNTIL, FILTER_USED, VACATION, IS_ONLINE.</p>
+
+<h2>Updates and Driver Hub</h2>
+<ul>
+<li><b>Current Version</b> is the installed version; <b>Server Version</b> is the newest stable release on github.com/theoryav/control4-carrier. The driver checks 20-80 s after starting and every 6 hours, or when you run <b>Check for Updates</b>.</li>
+<li><b>Available Versions</b> lists every newer release with its status (beta, release candidate, stable). Pick one and run <b>Install Selected Version</b>, or run <b>Update to Latest Stable</b>.</li>
+<li><b>Automatic Updates</b> (Off by default) installs stable releases once they have been stable for <b>Stable Days</b>, and critical releases straight away, between 2 and 5 AM. <b>Update Status</b> shows the result.</li>
+<li>When the THEORY Driver Hub agent is in the project, this driver sends it its log lines, errors and reports, so they can be read without copying from Composer.</li>
+</ul>
+
+<h2>Connections</h2>
+<p>5001 Thermostat (proxy), 7000 Selection (temperature for rooms).</p>
+
+<h2>Not included yet</h2>
+<p>Editing schedules, vacation scheduling, humidifier and dehumidify settings, heat source (hybrid heat) selection. Vacation set at the wall control is shown, and its setpoints are displayed.</p>
+
+<h2>Version history</h2>
+<p>2026.12.30.1: GitHub updates and Driver Hub report (Zone Report). Versions are now dates (year.month.day.build).</p>
+<p>1.0.0 (2026-11-29): first version.</p>
+</body></html>

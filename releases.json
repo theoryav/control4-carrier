@@ -1,0 +1,25 @@
+{
+  "family": "carrier",
+  "releases": [
+    {
+      "version": "2026.12.30.1",
+      "status": "beta",
+      "critical": false,
+      "published": "2026-12-30",
+      "stable_since": null,
+      "notes": "First public release (beta). GitHub updates, Driver Hub reports, date-based versions. Not yet confirmed on a real Carrier system.",
+      "files": {
+        "carrier_cloud_agent.c4z": {
+          "version": "2026.12.30.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-carrier/main/c4z/2026.12.30.1/carrier_cloud_agent.c4z",
+          "sha256": "1e918926ca21cc6698452f93aaa5cfbef720db9b51ccd8567f007daac581a45d"
+        },
+        "carrier_thermostat.c4z": {
+          "version": "2026.12.30.1",
+          "url": "https://raw.githubusercontent.com/theoryav/control4-carrier/main/c4z/2026.12.30.1/carrier_thermostat.c4z",
+          "sha256": "1094bb1ae3277ce705589429be6e0807590c37587e51512e470c81b158a56f4f"
+        }
+      }
+    }
+  ]
+}
