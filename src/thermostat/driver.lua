@@ -14,7 +14,7 @@
   activity and holds it.
 ]]
 
-DRIVER_VERSION = "2026.12.30.1"
+DRIVER_VERSION = "2026.12.31.1"
 AGENT_C4Z = "carrier_cloud_agent.c4z"
 UPDATE_REPO = "theoryav/control4-carrier"
 

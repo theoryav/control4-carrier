@@ -15,8 +15,8 @@ Carrier or Bryant system. See [Tested equipment](#tested-equipment).
 
 | Driver | File | Type | Version | What it does |
 |---|---|---|---|---|
-| Carrier Cloud Agent | `carrier_cloud_agent.c4z` | Agent | 2026.12.30.1 | Signs in to the Carrier account, finds systems and zones, keeps the live-update connection, sends changes |
-| Carrier Thermostat | `carrier_thermostat.c4z` | thermostatV2 | 2026.12.30.1 | One per zone: temperature, setpoints, modes, fan, holds and comfort activities in Navigator |
+| Carrier Cloud Agent | `carrier_cloud_agent.c4z` | Agent | 2026.12.31.1 | Signs in to the Carrier account, finds systems and zones, keeps the live-update connection, sends changes |
+| Carrier Thermostat | `carrier_thermostat.c4z` | thermostatV2 | 2026.12.31.1 | One per zone: temperature, setpoints, modes, fan, holds and comfort activities in Navigator |
 
 Versions are dates: `year.month.day.build` (Toronto time). driver.xml uses the same date as one number,
 `YYYYMMDDNN`.
@@ -142,6 +142,8 @@ cd src/thermostat && zip -X -r ../../carrier_thermostat.c4z  driver.xml driver.l
 Simulated tests (Lua 5.1 with lua-cjson): `cd src && lua5.1 test_harness.lua agent thermostat`
 
 `tools/releases.py` maintains `releases.json` (add a release, change its status).
+
+Documentation: each driver's Documentation tab (`src/<driver>/www/documentation.html`) is made by `python3 tools/docgen.py` from `src/<driver>/doc.yaml`, driver.xml and driver.lua. Edit doc.yaml, not the HTML. Run `python3 tools/docgen.py --check` before every build: it fails if any property, action, command, event, variable or connection is not documented, or if the version history doesn't match the driver's version.
 
 ## Licence
 

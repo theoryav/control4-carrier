@@ -1,0 +1,50 @@
+summary: |
+  <p>Signs in to a Carrier Infinity or Bryant Evolution account and connects Control4 to the systems and zones on it. Add one <b>Carrier Thermostat</b> driver per zone; they find this agent automatically.</p>
+  <p><b>Unofficial API.</b> Carrier does not publish an API for homeowners. This driver uses the same private cloud API as the Carrier Home / Bryant Home app. Carrier can change it at any time.</p>
+  <p><b>Requirements:</b> a Wi-Fi Infinity / Evolution wall control (Infinity Touch, Infinity System Control, Evolution Connex) that works in the Carrier Home or Bryant Home app with this account.</p>
+setup: |
+  <ol>
+  <li>Add the Carrier Cloud Agent (Agents) and one Carrier Thermostat driver per zone.</li>
+  <li>Enter the app <b>Email</b> and <b>Password</b>. The agent signs in by itself, or run the <b>Sign In</b> action.</li>
+  <li>Check <b>Account Status</b>, <b>Systems Found</b> and <b>Live Updates</b>.</li>
+  <li>On each thermostat driver, choose the zone in <b>Zone Selection</b> (picked automatically when the account has only one zone).</li>
+  </ol>
+sections:
+- heading: How it works
+  html: |
+    <ul>
+    <li>Sign-in: GraphQL mutation <code>assistedLogin</code> (email + password) at <code>dataservice.infinity.iot.carrier.com/graphql-no-auth</code>, then <code>fetchAccessToken</code> with the refresh token when the access token runs out.</li>
+    <li>Systems, zones, schedules and comfort activities: query <code>getInfinitySystems</code> at <code>/graphql</code>. Re-read every 15 minutes while live updates run, every 5 minutes when they don't, and a few seconds after each change.</li>
+    <li>Live updates: WebSocket <code>wss://realtime.infinity.iot.carrier.com/?Token=&hellip;</code> with JSON <code>InfinityStatus</code> / <code>InfinityConfig</code> messages, merged into the last full read. Keep-alive every 55 s, and a <code>reconcile</code> request after each change.</li>
+    <li>Changes: <code>updateInfinityConfig</code> (system mode), <code>updateInfinityZoneActivity</code> (Manual setpoints and fan), <code>updateInfinityZoneConfig</code> (hold, hold activity, hold end time).</li>
+    <li>Network errors keep the saved token and retry after 15 s, doubling up to 5 minutes. A 2-minute watchdog signs in again, reloads and reconnects if needed, unless the password was refused or you signed out.</li>
+    </ul>
+properties:
+  Email: Email you sign in to the Carrier app with.
+  Password: Password for that account. It is kept only in this property and never reported.
+  Account Status: Sign-in result.
+  Systems Found: Systems on the account and how many enabled zones each has.
+  Live Updates: State of the live-update WebSocket.
+  Linked Zones: Thermostat drivers using this agent.
+  Last Message: Time and type of the last live message or full refresh.
+  Last Error: Last error message.
+actions:
+  Sign In: Signs in with Email and Password and loads the systems on the account.
+  Refresh Systems: Reads the account's systems again and updates linked drivers.
+  Reconnect Live Updates: Drops and reopens the live update connection to the Carrier cloud.
+  Sign Out: Signs out and forgets the saved sign-in.
+events:
+  Sign-In Failed: Signing in fails, for example after a password change. Account Status says why.
+variables:
+  SIGNED_IN: True while the agent is signed in to the Carrier cloud.
+troubleshooting: |
+  <ul>
+  <li><b>Email or password was not accepted</b>: check them in the Carrier Home / Bryant Home app, then re-enter the password.</li>
+  <li><b>No zones</b>: the wall control must be registered to this account and online in the app.</li>
+  <li>Turn on Debug Mode and send the Lua output when something doesn't match the app.</li>
+  </ul>
+history:
+- '2026.12.31.1: Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.'
+- '2026.12.30.1: GitHub updates and Driver Hub reports (Status Report, Refresh Systems). Versions are now dates (year.month.day.build).'
+- '1.0.1 (2026-11-29): Changing the Email or Password now signs in fresh by itself (old sign-in and saved token dropped first, replies for the old account ignored); Email-only changes no longer need Sign In.'
+- '1.0.0 (2026-11-29): First version.'

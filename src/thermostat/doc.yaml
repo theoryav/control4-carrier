@@ -1,0 +1,99 @@
+summary: |
+  <p>One zone of a Carrier Infinity or Bryant Evolution system on the Control4 thermostat. Needs the <b>Carrier Cloud Agent</b>, which this driver finds automatically.</p>
+setup: |
+  <ol>
+  <li>Add the Carrier Cloud Agent and sign in.</li>
+  <li>Add one Carrier Thermostat per zone and choose the zone in <b>Zone Selection</b>.</li>
+  </ol>
+sections:
+- heading: How it works
+  html: |
+    <ul>
+    <li><b>Modes</b>: Off, Heat, Cool, Auto, Fan Only. The mode is <b>system-wide</b> on Carrier systems, so changing it on one zone changes every zone. Cool and Auto are hidden when the system has no outdoor unit (see Available Modes).</li>
+    <li><b>Setpoints</b>: heat 40-90 F, cool 50-99 F, 1 F or 0.5 C steps. In Auto both are shown; the driver keeps the system's heat/cool deadband by moving the other setpoint.</li>
+    <li><b>Setpoint and fan changes</b> work like the wall control: they go into the <b>Manual</b> comfort activity and the zone holds Manual until the next schedule change (or permanently, see Changes Hold Until). If the zone is already on hold, the hold's end time is kept.</li>
+    <li><b>Fan</b>: Auto, Low, Medium, High (Carrier's fan "off" is Auto).</li>
+    <li><b>Holds</b>: Off (follow the schedule), Next Schedule Change, 1 / 2 / 4 / 8 Hours, Hold Until (a time within 24 hours), Permanent. A hold keeps the current comfort activity. Carrier holds end at a clock time, rounded up here to the next quarter hour.</li>
+    <li><b>Extras</b>: comfort activity list (Home, Away, Sleep, Wake, Manual, with their setpoints) and a Resume Schedule button showing the current hold.</li>
+    <li>States: Off, Idle, Heat, Cool, Fan. Humidity and outdoor temperature are shown when Carrier reports them.</li>
+    </ul>
+- heading: Not included yet
+  html: |
+    <p>Editing schedules, vacation scheduling, humidifier and dehumidify settings, heat source (hybrid heat) selection. Vacation set at the wall control is shown, and its setpoints are displayed.</p>
+properties:
+  Zone Selection: Zones of the account's systems.
+  Bridge: The Carrier Cloud Agent this driver found, or a note to add one.
+  Status: Connection state, or the last error.
+  Zone: System and zone this driver controls.
+  Temperature Scale: Carrier Setting (default), Fahrenheit or Celsius for Control4.
+  Available Modes: 'Auto Detect (default: Cool/Auto only with an outdoor unit), Heat and Cool, Heat Only, Cool Only.'
+  Changes Hold Until: Next Schedule Change (default) or Permanent, for setpoint, fan and activity changes made while the zone follows its schedule.
+  Filter Alert %: Fire Filter Needs Changing when the filter use reaches this level (0 = off).
+  Current State: Off, Idle, Heat, Cool or Fan.
+  Temperature: Zone temperature.
+  Humidity: Zone humidity, when Carrier reports it.
+  Outdoor Temperature: Outdoor temperature, when Carrier reports it.
+  Heat Setpoint: Current heat setpoint.
+  Cool Setpoint: Current cool setpoint.
+  Activity: Current comfort activity (Home, Away, Sleep, Wake, Manual or Vacation).
+  Hold: Current hold and when it ends, or Off (following the schedule).
+  Next Schedule Change: When the schedule changes the activity next.
+  Filter Used: Filter use in percent, as Carrier reports it.
+  Live Updates: Whether the agent's live connection to the Carrier cloud is up. When it is down, the values above may be old.
+  Last Commands Received: The last 10 commands from Control4, with their parameters.
+  Last Hold Params: Parameters of the last Hold Until request (to check the time format).
+  Last Error: Last error message.
+actions:
+  Refresh: Finds the agent again and asks for the zone's full status.
+  Resume Schedule: Ends any hold so the zone follows its schedule.
+commands:
+  Set HVAC Mode: Sets the system mode. The mode is system-wide, so every zone changes.
+  Set Heat Setpoint: Sets the heat setpoint. Goes into the Manual activity and holds as set in Changes Hold Until.
+  Set Cool Setpoint: Sets the cool setpoint. Goes into the Manual activity and holds as set in Changes Hold Until.
+  Set Fan Mode: Sets the fan speed (Auto, Low, Medium, High).
+  Set Activity: Switches to a comfort activity, held until the next schedule change or permanently.
+  Set Hold: Holds the current activity for the chosen time, or Off to follow the schedule.
+  Resume Schedule: Ends any hold so the zone follows its schedule.
+  Refresh Status: Asks for the zone's full status.
+events:
+  Zone Online: The zone's system connects to the Carrier cloud.
+  Zone Offline: The zone's system drops off the Carrier cloud.
+  Heating Started: The zone starts heating.
+  Cooling Started: The zone starts cooling.
+  Heating or Cooling Stopped: Heating or cooling stops.
+  Mode Changed: The system mode changes, from anywhere.
+  Activity Changed: The comfort activity changes.
+  Hold Started: A hold starts.
+  Hold Ended: The hold ends and the zone follows its schedule again.
+  Filter Needs Changing: Filter use reaches Filter Alert %.
+  Vacation Started: Vacation mode starts (set at the wall control or in the app).
+  Vacation Ended: Vacation mode ends.
+  Command Failed: A command could not be sent or Carrier refused it. Last Error says why.
+variables:
+  ZONE_TEMP: Zone temperature, in the display scale.
+  ZONE_HUMIDITY: Zone humidity in percent.
+  OUTDOOR_TEMP: Outdoor temperature, in the display scale.
+  HEAT_SETPOINT: Heat setpoint.
+  COOL_SETPOINT: Cool setpoint.
+  HVAC_MODE: Off, Heat, Cool, Auto or Fan Only.
+  HVAC_STATE: Off, Idle, Heat, Cool or Fan.
+  FAN_MODE: Auto, Low, Medium or High.
+  ACTIVITY: Current comfort activity.
+  HOLD: Current hold (Off when following the schedule).
+  HOLD_UNTIL: Time the hold ends, or empty.
+  FILTER_USED: Filter use in percent.
+  VACATION: True while vacation mode is on.
+  IS_ONLINE: True while the system is connected.
+connections:
+  Thermostat: The thermostat interface on Navigators and in programming.
+  Selection: 'Room temperature: lets rooms show this zone''s temperature.'
+troubleshooting: |
+  <ul>
+  <li><b>Status says the agent was not found</b>: add the Carrier Cloud Agent and sign in, then run <b>Refresh</b>.</li>
+  <li><b>Values look old</b>: check <b>Live Updates</b>. When it is down, see the Carrier Cloud Agent.</li>
+  <li><b>A command does nothing</b>: <b>Last Error</b> says why, and <b>Command Failed</b> fires. Turn Debug Mode on and send the Lua output when reporting a problem.</li>
+  </ul>
+history:
+- '2026.12.31.1: Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.'
+- '2026.12.30.1: GitHub updates and Driver Hub report (Zone Report). Versions are now dates (year.month.day.build).'
+- '1.0.0 (2026-11-29): First version.'

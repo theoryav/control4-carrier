@@ -1,18 +1,26 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Carrier Thermostat</title>
-<style>body{font-family:Arial,sans-serif;font-size:13px;max-width:820px;margin:16px}h1{font-size:20px}h2{font-size:15px;margin-top:20px;border-bottom:1px solid #ccc}td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}table{border-collapse:collapse}code{background:#f2f2f2;padding:0 3px}</style>
+<style>body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222;max-width:880px;margin:16px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin-top:24px;padding-bottom:2px;border-bottom:1px solid #ccc}
+h3{font-size:15px;margin:16px 0 6px}p.meta{color:#666;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#f0f0f0}tr.grp td{background:#f7f7f7;font-weight:bold}td.n{white-space:nowrap}
+code{font-family:Consolas,monospace;font-size:14px}ul{padding-left:20px}nav{font-size:14px;color:#555;margin:8px 0 4px}
+nav a{color:#2a5db0;text-decoration:none}.note{background:#f7f7f7;border-left:3px solid #999;padding:6px 10px}</style>
 </head><body>
+<!-- Made by tools/docgen.py from doc.yaml, driver.xml and driver.lua. Edit doc.yaml, not this file. -->
 <h1>Carrier Thermostat</h1>
-<p>THEORY &middot; Steven Stogrin &middot; version 2026.12.30.1</p>
+<p class="meta">THEORY &middot; Steven Stogrin &middot; version 2026.12.31.1</p>
 <p>One zone of a Carrier Infinity or Bryant Evolution system on the Control4 thermostat. Needs the <b>Carrier Cloud Agent</b>, which this driver finds automatically.</p>
+<nav><a href="#setup">Setup</a> &middot; <a href="#s1">How it works</a> &middot; <a href="#s2">Not included yet</a> &middot; <a href="#properties">Properties</a> &middot; <a href="#actions">Actions</a> &middot; <a href="#programming">Programming</a> &middot; <a href="#connections">Connections</a> &middot; <a href="#troubleshooting">Troubleshooting</a> &middot; <a href="#updates">Updates</a> &middot; <a href="#hub">Driver Hub</a> &middot; <a href="#history">Version history</a></nav>
 
-<h2>Setup</h2>
+<h2 id="setup">Setup</h2>
 <ol>
 <li>Add the Carrier Cloud Agent and sign in.</li>
 <li>Add one Carrier Thermostat per zone and choose the zone in <b>Zone Selection</b>.</li>
 </ol>
 
-<h2>How it behaves</h2>
+<h2 id="s1">How it works</h2>
 <ul>
 <li><b>Modes</b>: Off, Heat, Cool, Auto, Fan Only. The mode is <b>system-wide</b> on Carrier systems, so changing it on one zone changes every zone. Cool and Auto are hidden when the system has no outdoor unit (see Available Modes).</li>
 <li><b>Setpoints</b>: heat 40-90 F, cool 50-99 F, 1 F or 0.5 C steps. In Auto both are shown; the driver keeps the system's heat/cool deadband by moving the other setpoint.</li>
@@ -23,44 +31,126 @@
 <li>States: Off, Idle, Heat, Cool, Fan. Humidity and outdoor temperature are shown when Carrier reports them.</li>
 </ul>
 
-<h2>Properties</h2>
-<table>
-<tr><th colspan="2">Zone</th></tr>
-<tr><td>Zone Selection</td><td>Zones of the account's systems.</td></tr>
-<tr><td>Bridge / Status / Zone</td><td>Agent link, connection state, system and zone name.</td></tr>
-<tr><th colspan="2">Settings</th></tr>
-<tr><td>Temperature Scale</td><td>Carrier Setting (default), Fahrenheit or Celsius for Control4.</td></tr>
-<tr><td>Available Modes</td><td>Auto Detect (default: Cool/Auto only with an outdoor unit), Heat and Cool, Heat Only, Cool Only.</td></tr>
-<tr><td>Changes Hold Until</td><td>Next Schedule Change (default) or Permanent, for setpoint, fan and activity changes made while the zone follows its schedule.</td></tr>
-<tr><td>Filter Alert %</td><td>Fire Filter Needs Changing when the filter use reaches this level (0 = off).</td></tr>
-<tr><th colspan="2">Current State</th></tr>
-<tr><td colspan="2">Current State, Temperature, Humidity, Outdoor Temperature, Heat Setpoint, Cool Setpoint, Activity, Hold, Next Schedule Change, Filter Used, Live Updates.</td></tr>
-<tr><th colspan="2">Diagnostics</th></tr>
-<tr><td>Last Commands Received</td><td>The last 10 commands from Control4, with their parameters.</td></tr>
-<tr><td>Last Hold Params</td><td>Parameters of the last Hold Until request (to check the time format).</td></tr>
-<tr><td>Last Error / Debug Mode</td><td>Debug Mode is Off by default and turns Off after 10 minutes.</td></tr>
-</table>
-
-<h2>Programming</h2>
-<p><b>Commands</b>: Set HVAC Mode, Set Heat Setpoint, Set Cool Setpoint, Set Fan Mode, Set Activity (with hold until next change or permanent), Set Hold, Resume Schedule, Refresh Status.</p>
-<p><b>Events</b>: Zone Online, Zone Offline, Heating Started, Cooling Started, Heating or Cooling Stopped, Mode Changed, Activity Changed, Hold Started, Hold Ended, Filter Needs Changing, Vacation Started, Vacation Ended, Command Failed.</p>
-<p><b>Variables</b>: ZONE_TEMP, ZONE_HUMIDITY, OUTDOOR_TEMP, HEAT_SETPOINT, COOL_SETPOINT, HVAC_MODE, HVAC_STATE, FAN_MODE, ACTIVITY, HOLD, HOLD_UNTIL, FILTER_USED, VACATION, IS_ONLINE.</p>
-
-<h2>Updates and Driver Hub</h2>
-<ul>
-<li><b>Current Version</b> is the installed version; <b>Server Version</b> is the newest stable release on github.com/theoryav/control4-carrier. The driver checks 20-80 s after starting and every 6 hours, or when you run <b>Check for Updates</b>.</li>
-<li><b>Available Versions</b> lists every newer release with its status (beta, release candidate, stable). Pick one and run <b>Install Selected Version</b>, or run <b>Update to Latest Stable</b>.</li>
-<li><b>Automatic Updates</b> (Off by default) installs stable releases once they have been stable for <b>Stable Days</b>, and critical releases straight away, between 2 and 5 AM. <b>Update Status</b> shows the result.</li>
-<li>When the THEORY Driver Hub agent is in the project, this driver sends it its log lines, errors and reports, so they can be read without copying from Composer.</li>
-</ul>
-
-<h2>Connections</h2>
-<p>5001 Thermostat (proxy), 7000 Selection (temperature for rooms).</p>
-
-<h2>Not included yet</h2>
+<h2 id="s2">Not included yet</h2>
 <p>Editing schedules, vacation scheduling, humidifier and dehumidify settings, heat source (hybrid heat) selection. Vacation set at the wall control is shown, and its setpoints are displayed.</p>
 
-<h2>Version history</h2>
-<p>2026.12.30.1: GitHub updates and Driver Hub report (Zone Report). Versions are now dates (year.month.day.build).</p>
-<p>1.0.0 (2026-11-29): first version.</p>
+<h2 id="properties">Properties</h2>
+<table><tr><th>Property</th><th>Values</th><th>Default</th><th>What it does</th></tr>
+<tr class="grp"><td colspan="4">Zone</td></tr>
+<tr><td class="n"><b>Zone Selection</b></td><td>List</td><td></td><td>Zones of the account's systems.</td></tr>
+<tr><td class="n"><b>Bridge</b></td><td>Read-only</td><td></td><td>The Carrier Cloud Agent this driver found, or a note to add one.</td></tr>
+<tr><td class="n"><b>Status</b></td><td>Read-only</td><td></td><td>Connection state, or the last error.</td></tr>
+<tr><td class="n"><b>Zone</b></td><td>Read-only</td><td></td><td>System and zone this driver controls.</td></tr>
+<tr class="grp"><td colspan="4">Settings</td></tr>
+<tr><td class="n"><b>Temperature Scale</b></td><td>Carrier Setting / Fahrenheit / Celsius</td><td>Carrier Setting</td><td>Carrier Setting (default), Fahrenheit or Celsius for Control4.</td></tr>
+<tr><td class="n"><b>Available Modes</b></td><td>Auto Detect / Heat and Cool / Heat Only / Cool Only</td><td>Auto Detect</td><td>Auto Detect (default: Cool/Auto only with an outdoor unit), Heat and Cool, Heat Only, Cool Only.</td></tr>
+<tr><td class="n"><b>Changes Hold Until</b></td><td>Next Schedule Change / Permanent</td><td>Next Schedule Change</td><td>Next Schedule Change (default) or Permanent, for setpoint, fan and activity changes made while the zone follows its schedule.</td></tr>
+<tr><td class="n"><b>Filter Alert %</b></td><td>0 to 100</td><td>90</td><td>Fire Filter Needs Changing when the filter use reaches this level (0 = off).</td></tr>
+<tr class="grp"><td colspan="4">Current State</td></tr>
+<tr><td class="n"><b>Current State</b></td><td>Read-only</td><td></td><td>Off, Idle, Heat, Cool or Fan.</td></tr>
+<tr><td class="n"><b>Temperature</b></td><td>Read-only</td><td></td><td>Zone temperature.</td></tr>
+<tr><td class="n"><b>Humidity</b></td><td>Read-only</td><td></td><td>Zone humidity, when Carrier reports it.</td></tr>
+<tr><td class="n"><b>Outdoor Temperature</b></td><td>Read-only</td><td></td><td>Outdoor temperature, when Carrier reports it.</td></tr>
+<tr><td class="n"><b>Heat Setpoint</b></td><td>Read-only</td><td></td><td>Current heat setpoint.</td></tr>
+<tr><td class="n"><b>Cool Setpoint</b></td><td>Read-only</td><td></td><td>Current cool setpoint.</td></tr>
+<tr><td class="n"><b>Activity</b></td><td>Read-only</td><td></td><td>Current comfort activity (Home, Away, Sleep, Wake, Manual or Vacation).</td></tr>
+<tr><td class="n"><b>Hold</b></td><td>Read-only</td><td></td><td>Current hold and when it ends, or Off (following the schedule).</td></tr>
+<tr><td class="n"><b>Next Schedule Change</b></td><td>Read-only</td><td></td><td>When the schedule changes the activity next.</td></tr>
+<tr><td class="n"><b>Filter Used</b></td><td>Read-only</td><td></td><td>Filter use in percent, as Carrier reports it.</td></tr>
+<tr><td class="n"><b>Live Updates</b></td><td>Read-only</td><td></td><td>Whether the agent's live connection to the Carrier cloud is up. When it is down, the values above may be old.</td></tr>
+<tr class="grp"><td colspan="4">Diagnostics</td></tr>
+<tr><td class="n"><b>Last Commands Received</b></td><td>Read-only</td><td></td><td>The last 10 commands from Control4, with their parameters.</td></tr>
+<tr><td class="n"><b>Last Hold Params</b></td><td>Read-only</td><td></td><td>Parameters of the last Hold Until request (to check the time format).</td></tr>
+<tr><td class="n"><b>Last Error</b></td><td>Read-only</td><td></td><td>Last error message.</td></tr>
+<tr><td class="n"><b>Debug Mode</b></td><td>Off / On</td><td>Off</td><td>On writes detailed lines to the Lua output window. Turns itself Off after 10 minutes.</td></tr>
+<tr class="grp"><td colspan="4">Updates</td></tr>
+<tr><td class="n"><b>Current Version</b></td><td>Read-only</td><td></td><td>Version installed now.</td></tr>
+<tr><td class="n"><b>Server Version</b></td><td>Read-only</td><td></td><td>Newest stable version on GitHub (after a check).</td></tr>
+<tr><td class="n"><b>Available Versions</b></td><td>(none)</td><td>(none)</td><td>Every newer version on GitHub, beta included. Pick one, then run <b>Install Selected Version</b>.</td></tr>
+<tr><td class="n"><b>Automatic Updates</b></td><td>Off / On</td><td>Off</td><td>On installs a stable release by itself once it has been stable for <b>Stable Days</b>, between 2 and 5 AM.</td></tr>
+<tr><td class="n"><b>Stable Days</b></td><td>0 to 90</td><td>7</td><td>Days a release must have been stable before <b>Automatic Updates</b> installs it.</td></tr>
+<tr><td class="n"><b>Update Status</b></td><td>Read-only</td><td></td><td>Result of the last update check or install.</td></tr>
+</table>
+
+<h2 id="actions">Actions</h2>
+<p>Buttons on the driver's Actions tab in Composer.</p>
+<table><tr><th>Action</th><th>What it does</th></tr>
+<tr><td class="n"><b>Refresh</b></td><td>Finds the agent again and asks for the zone's full status.</td></tr>
+<tr><td class="n"><b>Resume Schedule</b></td><td>Ends any hold so the zone follows its schedule.</td></tr>
+<tr><td class="n"><b>Check for Updates</b></td><td>Checks GitHub now and fills <b>Server Version</b> and <b>Available Versions</b>.</td></tr>
+<tr><td class="n"><b>Install Selected Version</b></td><td>Installs the version picked in <b>Available Versions</b>.</td></tr>
+<tr><td class="n"><b>Update to Latest Stable</b></td><td>Installs the newest stable version.</td></tr>
+</table>
+
+<h2 id="programming">Programming</h2>
+<h3>Commands</h3>
+<table><tr><th>Command</th><th>Parameters</th><th>What it does</th></tr>
+<tr><td class="n"><b>Set HVAC Mode</b></td><td><b>Mode</b>: Off / Heat / Cool / Auto / Fan Only</td><td>Sets the system mode. The mode is system-wide, so every zone changes.</td></tr>
+<tr><td class="n"><b>Set Heat Setpoint</b></td><td><b>Temperature F</b>: 40 to 90</td><td>Sets the heat setpoint. Goes into the Manual activity and holds as set in Changes Hold Until.</td></tr>
+<tr><td class="n"><b>Set Cool Setpoint</b></td><td><b>Temperature F</b>: 50 to 99</td><td>Sets the cool setpoint. Goes into the Manual activity and holds as set in Changes Hold Until.</td></tr>
+<tr><td class="n"><b>Set Fan Mode</b></td><td><b>Fan</b>: Auto / Low / Medium / High</td><td>Sets the fan speed (Auto, Low, Medium, High).</td></tr>
+<tr><td class="n"><b>Set Activity</b></td><td><b>Activity</b>: Home / Away / Sleep / Wake / Manual<br><b>Hold</b>: Next Schedule Change / Permanent</td><td>Switches to a comfort activity, held until the next schedule change or permanently.</td></tr>
+<tr><td class="n"><b>Set Hold</b></td><td><b>Hold</b>: Next Schedule Change / 1 Hour / 2 Hours / 4 Hours / 8 Hours / Permanent / Off</td><td>Holds the current activity for the chosen time, or Off to follow the schedule.</td></tr>
+<tr><td class="n"><b>Resume Schedule</b></td><td>&mdash;</td><td>Ends any hold so the zone follows its schedule.</td></tr>
+<tr><td class="n"><b>Refresh Status</b></td><td>&mdash;</td><td>Asks for the zone's full status.</td></tr>
+</table>
+<h3>Events</h3>
+<table><tr><th>Event</th><th>When it fires</th></tr>
+<tr><td class="n"><b>Zone Online</b></td><td>The zone's system connects to the Carrier cloud.</td></tr>
+<tr><td class="n"><b>Zone Offline</b></td><td>The zone's system drops off the Carrier cloud.</td></tr>
+<tr><td class="n"><b>Heating Started</b></td><td>The zone starts heating.</td></tr>
+<tr><td class="n"><b>Cooling Started</b></td><td>The zone starts cooling.</td></tr>
+<tr><td class="n"><b>Heating or Cooling Stopped</b></td><td>Heating or cooling stops.</td></tr>
+<tr><td class="n"><b>Mode Changed</b></td><td>The system mode changes, from anywhere.</td></tr>
+<tr><td class="n"><b>Activity Changed</b></td><td>The comfort activity changes.</td></tr>
+<tr><td class="n"><b>Hold Started</b></td><td>A hold starts.</td></tr>
+<tr><td class="n"><b>Hold Ended</b></td><td>The hold ends and the zone follows its schedule again.</td></tr>
+<tr><td class="n"><b>Filter Needs Changing</b></td><td>Filter use reaches Filter Alert %.</td></tr>
+<tr><td class="n"><b>Vacation Started</b></td><td>Vacation mode starts (set at the wall control or in the app).</td></tr>
+<tr><td class="n"><b>Vacation Ended</b></td><td>Vacation mode ends.</td></tr>
+<tr><td class="n"><b>Command Failed</b></td><td>A command could not be sent or Carrier refused it. Last Error says why.</td></tr>
+</table>
+<h3>Variables</h3>
+<table><tr><th>Variable</th><th>What it holds</th></tr>
+<tr><td class="n"><b>ZONE_TEMP</b></td><td>Zone temperature, in the display scale.</td></tr>
+<tr><td class="n"><b>ZONE_HUMIDITY</b></td><td>Zone humidity in percent.</td></tr>
+<tr><td class="n"><b>OUTDOOR_TEMP</b></td><td>Outdoor temperature, in the display scale.</td></tr>
+<tr><td class="n"><b>HEAT_SETPOINT</b></td><td>Heat setpoint.</td></tr>
+<tr><td class="n"><b>COOL_SETPOINT</b></td><td>Cool setpoint.</td></tr>
+<tr><td class="n"><b>HVAC_MODE</b></td><td>Off, Heat, Cool, Auto or Fan Only.</td></tr>
+<tr><td class="n"><b>HVAC_STATE</b></td><td>Off, Idle, Heat, Cool or Fan.</td></tr>
+<tr><td class="n"><b>FAN_MODE</b></td><td>Auto, Low, Medium or High.</td></tr>
+<tr><td class="n"><b>ACTIVITY</b></td><td>Current comfort activity.</td></tr>
+<tr><td class="n"><b>HOLD</b></td><td>Current hold (Off when following the schedule).</td></tr>
+<tr><td class="n"><b>HOLD_UNTIL</b></td><td>Time the hold ends, or empty.</td></tr>
+<tr><td class="n"><b>FILTER_USED</b></td><td>Filter use in percent.</td></tr>
+<tr><td class="n"><b>VACATION</b></td><td>True while vacation mode is on.</td></tr>
+<tr><td class="n"><b>IS_ONLINE</b></td><td>True while the system is connected.</td></tr>
+</table>
+
+<h2 id="connections">Connections</h2>
+<table><tr><th>ID</th><th>Connection</th><th>Type</th><th>What it is for</th></tr>
+<tr><td class="n">5001</td><td><b>Thermostat</b></td><td>Proxy (THERMOSTAT)</td><td>The thermostat interface on Navigators and in programming.</td></tr>
+<tr><td class="n">7000</td><td><b>Selection</b></td><td>Room (TEMPERATURE, TEMPERATURE_CONTROL)</td><td>Room temperature: lets rooms show this zone's temperature.</td></tr>
+</table>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><b>Status says the agent was not found</b>: add the Carrier Cloud Agent and sign in, then run <b>Refresh</b>.</li>
+<li><b>Values look old</b>: check <b>Live Updates</b>. When it is down, see the Carrier Cloud Agent.</li>
+<li><b>A command does nothing</b>: <b>Last Error</b> says why, and <b>Command Failed</b> fires. Turn Debug Mode on and send the Lua output when reporting a problem.</li>
+</ul>
+
+<h2 id="updates">Updates</h2>
+<p>The driver checks <a href="https://github.com/theoryav/control4-carrier">github.com/theoryav/control4-carrier</a> for new releases. Versions are dates, YYYY.MM.DD.N (N counts the builds made that day). Run <b>Check for Updates</b> to see what is there: <b>Server Version</b> shows the newest stable release and <b>Available Versions</b> lists every newer one, beta included. Pick one and run <b>Install Selected Version</b>, or run <b>Update to Latest Stable</b>. <b>Automatic Updates</b> (Off by default) installs stable releases once they have been stable for <b>Stable Days</b> days, between 2 and 5 AM. A release marked critical installs in the next 2 to 5 AM window. Every download is checked against its SHA-256 before it is installed.</p>
+
+<h2 id="hub">Driver Hub</h2>
+<p>When the Driver Hub agent is installed, this driver sends it its log, state and read-only reports, so an assistant can read them while the hub's server is on. Nothing is sent while the hub's server is off. Passwords, tokens and signed addresses are never sent, and device ids are shortened. Reports it offers the hub: Zone Report.</p>
+
+<h2 id="history">Version history</h2>
+<table><tr><th>Version</th><th>Changes</th></tr>
+<tr><td class="n">2026.12.31.1</td><td>Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.</td></tr>
+<tr><td class="n">2026.12.30.1</td><td>GitHub updates and Driver Hub report (Zone Report). Versions are now dates (year.month.day.build).</td></tr>
+<tr><td class="n">1.0.0 (2026-11-29)</td><td>First version.</td></tr>
+</table>
 </body></html>
