@@ -40,6 +40,14 @@ Versions are dates: `year.month.day.build` (Toronto time). driver.xml uses the s
 - Debug Mode (off by default, turns itself off after 10 minutes).
 - Updates from this repo (see [Updates](#updates)) and reports to the THEORY Driver Hub agent.
 
+## Graphics
+
+### Icons
+
+![Composer and Navigator icons used by these drivers](docs/icons.png)
+
+Built from the published `.c4z` files with `python3 tools/icon_sheet.py`. Run it again after changing any icon.
+
 ## Tested equipment
 
 Confirmed working on real hardware. Nothing has been confirmed yet.
