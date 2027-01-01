@@ -94,6 +94,7 @@ troubleshooting: |
   <li><b>A command does nothing</b>: <b>Last Error</b> says why, and <b>Command Failed</b> fires. Turn Debug Mode on and send the Lua output when reporting a problem.</li>
   </ul>
 history:
+- '2027.01.01.1: Updater 1.3.0: Stable Days is hidden while Automatic Updates is Off. No other changes.'
 - '2026.12.31.1: Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.'
 - '2026.12.30.1: GitHub updates and Driver Hub report (Zone Report). Versions are now dates (year.month.day.build).'
 - '1.0.0 (2026-11-29): First version.'
