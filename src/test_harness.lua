@@ -754,7 +754,7 @@ setProp(a3, "Email", "home@example.com"); advance(3000)
 check(a3.Properties["Account Status"] == "Signed in" and a3.Properties["Systems Found"] == "My Home (2 zones)", "corrected email: signed in by itself")
 
 -- ================= add-ons =================
-check(z1.Properties["Current Version"] == "2027.01.01.1" and a3.Properties["Current Version"] == "2027.01.01.1", "updater shows Current Version 2027.01.01.1")
+check(z1.Properties["Current Version"] == "2027.01.01.2" and a3.Properties["Current Version"] == "2027.01.01.2", "updater shows Current Version 2027.01.01.2")
 check((a3._gets or 0) >= 1 and (z1._gets or 0) >= 1, "updater asked GitHub for releases.json")
 check(type(a3.HubReporter) == "table" and a3.HubReporter.cfg.name == "Carrier Cloud Agent", "hub reporter set up on the agent")
 local ids = {}
@@ -763,7 +763,7 @@ check(table.concat(ids, ","):find("status_report", 1, true) and table.concat(ids
 local rep = a3.StatusReport()
 check(rep:find("My Home", 1, true) and rep:find("Main Floor", 1, true) and not rep:find("Furn&ce1", 1, true) and not rep:find(tostring(cloud.token), 1, true), "status report has systems, no password or token")
 local zr = z1.ZoneReport()
-check(zr:find("Carrier Thermostat 2027.01.01.1", 1, true) and zr:find("Activities:", 1, true), "zone report")
+check(zr:find("Carrier Thermostat 2027.01.01.2", 1, true) and zr:find("Activities:", 1, true), "zone report")
 -- Debug Mode: off by default, turns itself off after 10 minutes
 check(z1.Properties["Debug Mode"] == "Off" and a3.Properties["Debug Mode"] == "Off", "Debug Mode off by default")
 setProp(z1, "Debug Mode", "On"); setProp(a3, "Debug Mode", "On")

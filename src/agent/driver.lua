@@ -14,7 +14,7 @@
   (MIT License, Copyright (c) 2021 fuatakgun); see THIRD_PARTY_NOTICES.md.
 ]]
 
-DRIVER_VERSION = "2027.01.01.1"
+DRIVER_VERSION = "2027.01.01.2"
 ZONE_C4Z = "carrier_thermostat.c4z"
 UPDATE_REPO = "theoryav/control4-carrier"
 

@@ -10,9 +10,9 @@ nav a{color:#2a5db0;text-decoration:none}.note{background:#f7f7f7;border-left:3p
 </head><body>
 <!-- Made by tools/docgen.py from doc.yaml, driver.xml and driver.lua. Edit doc.yaml, not this file. -->
 <h1>Carrier Thermostat</h1>
-<p class="meta">THEORY &middot; Steven Stogrin &middot; version 2027.01.01.1</p>
+<p class="meta">THEORY &middot; Steven Stogrin &middot; version 2027.01.01.2</p>
 <p>One zone of a Carrier Infinity or Bryant Evolution system on the Control4 thermostat. Needs the <b>Carrier Cloud Agent</b>, which this driver finds automatically.</p>
-<nav><a href="#setup">Setup</a> &middot; <a href="#s1">How it works</a> &middot; <a href="#s2">Not included yet</a> &middot; <a href="#properties">Properties</a> &middot; <a href="#actions">Actions</a> &middot; <a href="#programming">Programming</a> &middot; <a href="#connections">Connections</a> &middot; <a href="#troubleshooting">Troubleshooting</a> &middot; <a href="#updates">Updates</a> &middot; <a href="#hub">Driver Hub</a> &middot; <a href="#history">Version history</a></nav>
+<nav><a href="#setup">Setup</a> &middot; <a href="#s1">How it works</a> &middot; <a href="#s2">Not included yet</a> &middot; <a href="#properties">Properties</a> &middot; <a href="#actions">Actions</a> &middot; <a href="#programming">Programming</a> &middot; <a href="#ideas">Ideas and examples</a> &middot; <a href="#connections">Connections</a> &middot; <a href="#troubleshooting">Troubleshooting</a> &middot; <a href="#updates">Updates</a> &middot; <a href="#hub">Driver Hub</a> &middot; <a href="#history">Version history</a></nav>
 
 <h2 id="setup">Setup</h2>
 <ol>
@@ -128,6 +128,27 @@ nav a{color:#2a5db0;text-decoration:none}.note{background:#f7f7f7;border-left:3p
 <tr><td class="n"><b>IS_ONLINE</b></td><td>True while the system is connected.</td></tr>
 </table>
 
+<h2 id="ideas">Ideas and examples</h2>
+<p>Ways to use this driver, with the reasons behind them. Adjust the names and numbers to your project.</p>
+<h3>Filter reminders</h3>
+<p>A dirty filter cuts airflow and raises energy use long before anyone notices.</p>
+<p><b>How:</b> Set <b>Filter Alert %</b> and send a notification on <b>Filter Needs Changing</b>. <b>FILTER_USED</b> can go in the message.</p>
+<h3>Set Away when the house is empty</h3>
+<p>Heating or cooling an empty house wastes energy.</p>
+<p><b>How:</b> In a leaving scene, run <b>Set Activity</b> with Away, and <b>Resume Schedule</b> when someone arrives.</p>
+<h3>Hold a temperature for guests</h3>
+<p>For an evening with guests, a fixed temperature that ends by itself is better than changing the schedule.</p>
+<p><b>How:</b> Run <b>Set Hold</b> with a duration such as 4 Hours. <b>Changes Hold Until</b> decides how long changes from a touchscreen last.</p>
+<h3>Close shades when cooling starts</h3>
+<p>On a hot afternoon, sun through the windows makes the system work harder.</p>
+<p><b>How:</b> On <b>Cooling Started</b>, lower sun-facing shades; on <b>Heating Started</b> on a sunny winter day, open them.</p>
+<h3>Share the outdoor temperature</h3>
+<p>The outdoor sensor can feed other automation, for example seasonal behaviour in other drivers.</p>
+<p><b>How:</b> Read <b>OUTDOOR_TEMP</b> from other programming or drivers.</p>
+<h3>Hear about problems</h3>
+<p>A zone that goes offline or a command that fails may mean the system isn't doing what was asked.</p>
+<p><b>How:</b> Send a push notification on <b>Zone Offline</b> or <b>Command Failed</b>.</p>
+
 <h2 id="connections">Connections</h2>
 <table><tr><th>ID</th><th>Connection</th><th>Type</th><th>What it is for</th></tr>
 <tr><td class="n">5001</td><td><b>Thermostat</b></td><td>Proxy (THERMOSTAT)</td><td>The thermostat interface on Navigators and in programming.</td></tr>
@@ -149,6 +170,7 @@ nav a{color:#2a5db0;text-decoration:none}.note{background:#f7f7f7;border-left:3p
 
 <h2 id="history">Version history</h2>
 <table><tr><th>Version</th><th>Changes</th></tr>
+<tr><td class="n">2027.01.01.2</td><td>The Documentation tab has a new Ideas and examples section. No other changes.</td></tr>
 <tr><td class="n">2027.01.01.1</td><td>Updater 1.3.0: Stable Days is hidden while Automatic Updates is Off. No other changes.</td></tr>
 <tr><td class="n">2026.12.31.1</td><td>Documentation rewritten in the shared layout: every property, action, command, event, variable and connection is listed and explained. Nothing else changed.</td></tr>
 <tr><td class="n">2026.12.30.1</td><td>GitHub updates and Driver Hub report (Zone Report). Versions are now dates (year.month.day.build).</td></tr>
