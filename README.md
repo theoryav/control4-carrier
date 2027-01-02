@@ -13,10 +13,12 @@ Carrier or Bryant system. See [Tested equipment](#tested-equipment).
 
 ## Drivers in this repo
 
-| Driver | File | Type | Version | What it does |
-|---|---|---|---|---|
-| Carrier Cloud Agent | `carrier_cloud_agent.c4z` | Agent | 2027.01.01.2 | Signs in to the Carrier account, finds systems and zones, keeps the live-update connection, sends changes |
-| Carrier Thermostat | `carrier_thermostat.c4z` | thermostatV2 | 2027.01.01.2 | One per zone: temperature, setpoints, modes, fan, holds and comfort activities in Navigator |
+| Driver | File | Type | Version | Status | What it does |
+|---|---|---|---|---|---|
+| Carrier Cloud Agent | `carrier_cloud_agent.c4z` | Agent | 2027.01.01.2 | beta | Signs in to the Carrier account, finds systems and zones, keeps the live-update connection, sends changes |
+| Carrier Thermostat | `carrier_thermostat.c4z` | thermostatV2 | 2027.01.01.2 | beta | One per zone: temperature, setpoints, modes, fan, holds and comfort activities in Navigator |
+
+Status is the release status the updater sees in `releases.json` (beta, release candidate or stable). `python3 tools/readme_status.py` checks this table against it, and `--fix` updates it.
 
 Versions are dates: `year.month.day.build` (Toronto time). driver.xml uses the same date as one number,
 `YYYYMMDDNN`.
