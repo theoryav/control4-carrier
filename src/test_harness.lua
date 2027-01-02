@@ -1,3 +1,4 @@
+-- Copyright (c) 2026-2027 Steven Stogrin and THEORY. MIT licence, see LICENSE in the source repository.
 -- Simulated controller: Carrier Cloud Agent + two Carrier Thermostat zones, with a fake Carrier
 -- GraphQL cloud and realtime WebSocket.
 -- Run: lua5.1 test_harness.lua agent thermostat
